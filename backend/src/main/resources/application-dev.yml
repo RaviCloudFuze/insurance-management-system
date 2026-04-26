@@ -1,0 +1,21 @@
+# Local development profile.
+# Adds convenience fallbacks so the app boots without a populated .env.
+# These defaults are NEVER inherited by application.yml or application-prod.yml.
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/ims}
+    username: ${DATABASE_USERNAME:ims}
+    password: ${DATABASE_PASSWORD:ims}
+  jpa:
+    properties:
+      "[hibernate.format_sql]": true
+
+app:
+  jwt:
+    # Dev-only fallback. NEVER use this value outside the dev profile.
+    # Production reads ${JWT_SECRET} strictly from application.yml.
+    secret: ${JWT_SECRET:dev-only-insecure-secret-do-not-use-in-prod-32plus-bytes-required-1234}
+
+logging:
+  level:
+    "[com.ravi.ims]": DEBUG

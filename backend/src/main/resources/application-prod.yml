@@ -1,0 +1,12 @@
+# Production profile.
+# Intentionally contains NO datasource or secret defaults — the app must
+# resolve every required env var (DATABASE_URL, DATABASE_USERNAME,
+# DATABASE_PASSWORD, JWT_SECRET) from the environment at startup, or fail.
+spring:
+  jpa:
+    properties:
+      "[hibernate.format_sql]": false
+
+logging:
+  level:
+    "[com.ravi.ims]": INFO

@@ -1,0 +1,19 @@
+target/
+.idea/
+.vscode/
+*.iml
+*.log
+.mvn/
+build/
+out/
+
+# Environment files — never commit secrets
+.env
+.env.*
+!.env.example
+
+# Local-only Spring profile overrides
+application-local.yml
+application-local.yaml
+src/main/resources/application-local.yml
+src/main/resources/application-local.yaml
